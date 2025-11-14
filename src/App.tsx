@@ -8,6 +8,7 @@ import { parseReceipt } from './lib/gemini';
 import clsx from 'clsx';
 
 import { Bill, PersonOwes } from './lib/types';
+import Footer from './components/Footer';
 
 export default function App() {
   const [receiptImage, setReceiptImage] = useState<string | null>(null);
@@ -114,7 +115,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white font-sans flex flex-col md:flex-row antialiased">
+    <div className="min-h-screen bg-slate-900 text-white font-sans flex flex-col antialiased">
       {/* Left Pane: Receipt and Bill Details */}
       <div className="w-full md:w-1/2 p-8 flex flex-col bg-slate-800 shadow-2xl">
         <header className="mb-8">
@@ -195,7 +196,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* Right Pane: Chat Interface */}
+      <main className="flex flex-col md:flex-row flex-grow"> {/* Right Pane: Chat Interface */}
       <div className="w-full md:w-1/2 p-8 flex flex-col">
         <div className="flex-grow flex flex-col bg-slate-800 rounded-2xl shadow-2xl overflow-hidden">
             <div className="p-6 flex-grow overflow-y-auto">
@@ -239,6 +240,8 @@ export default function App() {
             </div>
         </div>
       </div>
-    </div>
+</main>
+<Footer />
+</div>
   );
 }
